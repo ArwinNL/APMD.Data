@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.IO;
-using System.Linq;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 
 namespace APMD.Data
@@ -101,5 +97,21 @@ namespace APMD.Data
                 .Select(f => f.FullName)
                 .ToList();
         }
+
+        public List<string> GetArchive()
+        {
+            if (_folder == null || !_folder.Exists)
+                return new List<string>();
+            var allowedExts = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            {
+                ".zip", ".rar", ".7z"
+            };
+            return _folder
+                .GetFiles("*.*", SearchOption.AllDirectories)
+                .Where(f => allowedExts.Contains(f.Extension))
+                .Select(f => f.FullName)
+                .ToList();
+        }
+
     }
 }

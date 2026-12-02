@@ -27,6 +27,16 @@ namespace APMD.Data
             return _modelsRepository.GetById(keyModel);
         }
 
+        public List<Model> GetByICG(List<String> models, bool includeNull = false)
+        {
+            var result = new List<Model>();
+            foreach (var model in models)
+            {
+                result.AddRange(GetByICG(model, includeNull));
+            }
+            return result.Distinct().ToList();
+        }
+
         public List<Model> GetByICG(Model currentModel, bool includeNull = false)
         {
             if (!includeNull && String.IsNullOrEmpty(currentModel.ICG) || currentModel == null)
@@ -34,6 +44,15 @@ namespace APMD.Data
             if (String.IsNullOrEmpty(currentModel.ICG))
                 return new List<Model>();
             return _modelsRepository.GetByICG(currentModel.ICG);
+        }
+
+        public List<Model> GetByICG(string icg, bool includeNull = false)
+        {
+            if (!includeNull && String.IsNullOrEmpty(icg))
+                return new List<Model>();
+            if (String.IsNullOrEmpty(icg))
+                return new List<Model>();
+            return _modelsRepository.GetByICG(icg);
         }
 
         public void GetChildren(Model? currentModel)

@@ -12,12 +12,15 @@ namespace APMD.Data
             INSERT INTO Websites
             (
                 Name,
-                URL
+                URL,
+                TheNudeId
             )
             VALUES
             (
                 @Name,
-                @URL
+                @URL,
+                @TheNudeId
+                
             );
             SELECT LAST_INSERT_ID();
             ";
@@ -26,7 +29,8 @@ namespace APMD.Data
             UPDATE Websites
             SET
                 Name = @Name,
-                URL = @URL
+                URL = @URL,
+                TheNudeId = @TheNudeId
             WHERE PK_WEBSITE_ID = @PK_WEBSITE_ID;
             ";
 

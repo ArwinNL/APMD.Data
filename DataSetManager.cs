@@ -279,7 +279,7 @@ namespace APMD.Data
             {
                 var sourceSet = setsToMerge[0];
                 GetAllDetails(sourceSet);
-                for (int i = 1; i < setsToMerge.Count - 1; i++)
+                for (int i = 1; i < setsToMerge.Count; i++)
                 {
                     var targetSet = setsToMerge[i];
                     // Merge tags, models, photos, etc. from setsToMerge[i] into sourceSet
@@ -318,8 +318,8 @@ namespace APMD.Data
                     _dataManager.DoSetChange(this, new EventArgsSet(targetSet, DataAction.Delete));
                 }
                 _dataManager.Photo.GetAllForSet(sourceSet);
-                _dataManager.DoSetChange(this, new EventArgsSet(sourceSet, DataAction.Update));
                 _dataManager.CommitTransaction();
+                _dataManager.DoSetChange(this, new EventArgsSet(sourceSet, DataAction.Update));
             }
             catch (Exception ex)
             {

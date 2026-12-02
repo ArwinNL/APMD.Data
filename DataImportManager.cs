@@ -75,6 +75,11 @@ namespace APMD.Data
 
         public void UpdateAll(List<ImportFolder> saveImport)
         {
+            if (saveImport == null || saveImport.Count == 0)
+            {
+                Log.Information("No imports to update.");
+                return;
+            }
             List<Import> importsToUpdate = saveImport.Where(i => i.Import).Select(i => (Import)i.Tag).ToList();
             if (importsToUpdate.Count > 0)
             {
