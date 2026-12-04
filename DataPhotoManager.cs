@@ -155,7 +155,8 @@
                 photo.FK_SET_ID = null;
                 _photoRepository.Update(photo);
             }
-            return _photoRepository.Delete(photo.PK_PHOTO_ID);
+            var result = _photoRepository.Delete(photo.PK_PHOTO_ID);
+            return result;
         }
 
         public void Insert(Photo photo)
