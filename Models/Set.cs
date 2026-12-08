@@ -33,8 +33,8 @@ namespace APMD.Data
                 {
                     _setPhoto = Photos.FirstOrDefault(p => p.PK_PHOTO_ID == FK_PHOTO_ID);
                 }
-                if (_setPhoto != null && Archived)
-                    _setPhoto.Archived = true;
+                //if (_setPhoto != null && Archived)
+                //    _setPhoto.Archived = true;
                 return _setPhoto;
             }
             set => _setPhoto = value;

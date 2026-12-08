@@ -46,9 +46,9 @@
             return null;
         }
 
-        public Photo? GetForSet(Set set)
+        public Photo? GetForSet(Set set, bool Force = false)
         {
-            if (set.SetPhoto == null)
+            if (set.SetPhoto == null || Force)
             {
                 if (set.FK_PHOTO_ID != null)
                 {
@@ -69,8 +69,8 @@
         {
             var result = _photoRepository.GetAllForSet(set.PK_SET_ID);
             result.ForEach(p => p.ThumbnailServerShare = _dataManager.ServerShare.ThumbnailServerShare);
-            if (set.Archived)
-                result.ForEach(p => { p.Archived = set.Archived; Photo.ArchiveServerShare = _dataManager.ServerShare.ArchiveServerShare; });
+            //if (set.Archived)
+            //    result.ForEach(p => { p.Archived = set.Archived; Photo.ArchiveServerShare = _dataManager.ServerShare.ArchiveServerShare; });
             set.Photos = result;
         }
 
@@ -176,6 +176,14 @@
             {
                 _photoRepository.Insert(photos[i]);
             }
+        }
+
+        public void UpdateAllForSet(Set set)
+        {
+            set.Photos?.ForEach(photo =>
+            {
+                _photoRepository.Update(photo);
+            });
         }
     }
 

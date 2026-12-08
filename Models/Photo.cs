@@ -4,29 +4,25 @@ namespace APMD.Data
 {
     public class Photo
     {
-        private string ? originalFolder;
+        private string? originalFolder;
         private int _fkServerShareId;
         private ServerShare? _fkServerShare;
 
         public long PK_PHOTO_ID { get; set; }
         public string OriginalFilename { get; set; }
         public string Description { get; set; }
-        public string? OriginalFolder 
-        {   get => originalFolder;
-            set
-            {
-                if (!string.IsNullOrEmpty(value) && value.Contains(":") && !value.Contains(":\\"))
-                    value = value.Replace(":", ":\\");
-                originalFolder = value;
-            }
+        public string? OriginalFolder
+        {
+            get => originalFolder;
+            set => originalFolder = value;
         }
         public string? Extension { get; set; }
         public long? FK_SET_ID { get; set; }
         public int? Order { get; set; }
         public required bool Stored { get; set; }
         public required bool Archived { get; set; }
-        public required int FK_SERVERSHARE_ID 
-        { 
+        public required int FK_SERVERSHARE_ID
+        {
             get => _fkServerShareId;
             set
             {
@@ -38,9 +34,10 @@ namespace APMD.Data
 
         [NotMapped]
         public ServerShare? ServerShare
-        { get
-            { 
-                if((FK_SERVERSHARE_ID != 0) && _fkServerShare == null) 
+        {
+            get
+            {
+                if ((FK_SERVERSHARE_ID != 0) && _fkServerShare == null)
                     throw new InvalidOperationException("ServerShare is not set. Ensure it is loaded from the repository.");
                 return _fkServerShare;
             }
@@ -63,15 +60,15 @@ namespace APMD.Data
         [NotMapped]
         public string FileName => $"APD{PK_PHOTO_ID:000000000000}";
         [NotMapped]
-        internal string FileExtension => $"{Extension}";
+        public string FileExtension => $"{Extension}";
         [NotMapped]
-        internal string FilePath => $"{FileName.Substring(0, 3)}\\{FileName.Substring(3, 3)}\\{FileName.Substring(6, 3)}\\{FileName.Substring(9, 3)}\\";
+        public string FilePath => $"{FileName.Substring(0, 3)}\\{FileName.Substring(3, 3)}\\{FileName.Substring(6, 3)}\\{FileName.Substring(9, 3)}\\";
         [NotMapped]
-        internal string ThumbnailPath => $"{FileName.Substring(0, 3)}.T\\{FileName.Substring(3, 3)}\\{FileName.Substring(6, 3)}\\{FileName.Substring(9, 3)}\\";
+        public string ThumbnailPath => $"{FileName.Substring(0, 3)}.T\\{FileName.Substring(3, 3)}\\{FileName.Substring(6, 3)}\\{FileName.Substring(9, 3)}\\";
         [NotMapped]
         public string PhotoFile => Archived ? ArchivePhotoFile : ServerShareFile;
         [NotMapped]
-        public string OriginalPhotoFile => $"{OriginalFolder}\\{OriginalFilename}";
+        public string OriginalPhotoFile => Path.Join(this.OriginalFolder, OriginalFilename);
         [NotMapped]
         public string ArchivePhotoFile => $"{Photo.ArchiveServerShare?.GetUNCPath()}\\{FilePath}{FileName}{FileExtension}";
         [NotMapped]
