@@ -64,11 +64,14 @@ namespace APMD.Data
             else
                 currentModel.MainModel = null;
             currentModel.Models = GetByICG(currentModel);
-            currentModel.Sets = _setsRepository.GetAllForModel(currentModel.PK_MODEL_ID).ToList();
-            currentModel.Sets.ForEach(s => _dataManager.Model.GetAllForSet(s));
-            _dataManager.Photo.GetForSets(currentModel.Sets);
-            _dataManager.Tag.GetForSets(currentModel.Sets);
-            currentModel.Sets.ForEach(s => { s.Models = _dataManager.Model.GetAllForSet(s.PK_SET_ID); });
+            if (currentModel.Sets == null)
+            {
+                currentModel.Sets = _setsRepository.GetAllForModel(currentModel.PK_MODEL_ID).ToList();
+                currentModel.Sets.ForEach(s => _dataManager.Model.GetAllForSet(s));
+                _dataManager.Photo.GetForSets(currentModel.Sets);
+                _dataManager.Tag.GetForSets(currentModel.Sets);
+                currentModel.Sets.ForEach(s => { s.Models = _dataManager.Model.GetAllForSet(s.PK_SET_ID); });
+            }
             if (currentModel.FK_PHOTO_ID.HasValue && currentModel.FK_PHOTO_ID.Value > 0)
                 currentModel.ModelPhoto = _dataManager.Photo.GetById(currentModel.FK_PHOTO_ID.Value);
         }
@@ -130,6 +133,16 @@ namespace APMD.Data
                     m.ModelPhoto = _dataManager.Photo.GetById(m.FK_PHOTO_ID.Value);
             });
         }
+
+        internal void GetAllForSet(Set set, Model model)
+        {
+            set.Models.Add(model);
+            var models = _modelsRepository.GetAllForSet(set.PK_SET_ID);
+            // if model.FK_PHOTO_ID <> -1 then retrieve photo 
+            var otherModels = models.Where(m => m.PK_MODEL_ID != model.PK_MODEL_ID).ToList();
+            set.Models.AddRange(otherModels);
+        }
+
         internal List<Model> GetAllForSet(long pK_SET_ID)
         {
             return _modelsRepository.GetAllForSet(pK_SET_ID);

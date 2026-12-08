@@ -249,6 +249,24 @@ namespace APMD.Data
             return result;
         }
 
+        internal IEnumerable<Set> GetAllForModel(Model model)
+        {
+            var sets = GetAllForModel(model.PK_MODEL_ID).ToList();
+
+            foreach (var set in sets)
+            {
+                for (var i = 0; i < set.Models.Count; i++)
+                {
+                    if (set.Models[i].PK_MODEL_ID == model.PK_MODEL_ID)
+                    {
+                        set.Models[i] = model;
+                    }
+                }
+            }
+
+            return sets;
+        }
+
         internal Set GetById(long id, bool throwExeception = true)
         {
 

@@ -53,7 +53,8 @@ namespace APMD.Data
 
         public void GetAllForModel(Model model)
         {
-            var sets = _setsRepository.GetAllForModel(model.PK_MODEL_ID).ToList();
+            var sets = _setsRepository.GetAllForModel(model).ToList();
+            sets.ForEach(set => _dataManager.Model.GetAllForSet(set, model));
             model.Sets = sets;
         }
 

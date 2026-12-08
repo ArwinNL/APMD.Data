@@ -28,6 +28,7 @@ namespace APMD.Data
                     FK_SET_ID = @FK_SET_ID,
                     Stored = @Stored,
                     Archived = @Archived,
+                    Extension = @Extension,
                     `Order` = @Order
                 WHERE 
                     PK_PHOTO_ID = @PK_PHOTO_ID";
